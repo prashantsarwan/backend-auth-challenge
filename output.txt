@@ -1,0 +1,19 @@
+--- TASK 1: LOGIN ---
+Command: curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d '{"email":"prish-email@example.com","password":"prish123"}'
+Response: {"message":"OTP sent","loginSessionId":"bkir1"}
+
+--- TASK 2: VERIFY OTP ---
+Command: curl -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d '{"loginSessionId":"bkir1","otp":"113885"}'
+Response: {"message":"OTP verified","sessionId":"bkir1"}
+
+--- TASK 3: GET TOKEN ---
+Command: curl -X POST http://localhost:3000/auth/token
+Response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InByaXNoLWVtYWlsQGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoiYmtpcjEiLCJpYXQiOjE3NzA5MzQzNTIsImV4cCI6MTc3MDkzNTI1Mn0.wzwO2IG45CHmdxV2adCVpUKybwXpCIZ0ZM1Fky4GG_o","expires_in":900}
+
+--- TASK 4: PROTECTED ROUTE ACCESS ---
+Command: curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InByaXNoLWVtYWlsQGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoiYmtpcjEiLCJpYXQiOjE3NzA5MzQzNTIsImV4cCI6MTc3MDkzNTI1Mn0.wzwO2IG45CHmdxV2adCVpUKybwXpCIZ0ZM1Fky4GG_o" http://localhost:3000/protected
+Response: {
+    "message": "Access granted",
+    "user": { "email": "prish-email@example.com", "sessionId": "bkir1", "iat": 1770934352, "exp": 1770935252 },
+    "success_flag": "SUCCESS_8f6c4752"
+}
